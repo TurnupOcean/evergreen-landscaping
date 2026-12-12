@@ -8,7 +8,7 @@
     <title>Evergreen Landscaping | A little more outdoors</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- Mobile navigation uses a button; links remain available without JavaScript. -->
     <header class="site-header">
@@ -68,7 +68,7 @@
         </section>
     </main>
 
-    <footer class="container site-footer"><a class="footer-brand" href="#home">Evergreen Landscaping</a><p>Fictional business · Kalamazoo, Michigan</p><a href="#home">Back to top ↑</a></footer>
+    <footer class="container site-footer"><a class="footer-brand" href="#home">Evergreen Landscaping</a><p>Fictional business · Kalamazoo, Michigan</p><a href="#top">Back to top ↑</a></footer>
     <script>
         // Keep the mobile button's appearance and accessible state in sync.
         const navigation = document.querySelector('.navigation');
@@ -109,6 +109,12 @@
                 menu.querySelector('a').focus();
             }
             setMenuOpen(false);
+
+            // A focused link can move above the viewport when the menu becomes a row.
+            const focused = document.activeElement;
+            if (focused === menuButton || menu.contains(focused)) {
+                focused.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+            }
         });
     </script>
 </body>
