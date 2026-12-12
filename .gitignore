@@ -1,1 +1,8 @@
 desktop.ini
+
+# Local dependencies and Playwright artifacts
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/

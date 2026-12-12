@@ -4,5 +4,6 @@
 - Keep the site usable by opening `index.html` directly. Use plain HTML, CSS and the existing inline navigation script.
 - Keep the business clearly fictional. The contact section is a demo and collects no visitor data.
 - Keep the 768px navigation breakpoint in `style.css` and `matchMedia` in `index.html` aligned. Preserve keyboard controls, focus visibility and access to links without JavaScript.
-- For site changes, run the relevant checks in [README.md](README.md). Report browser, widths, results and anything left unverified. Review the final diff and run `git diff --check`.
+- For site changes, run `npm test` and the relevant manual checks in [README.md](README.md). Report browser, widths, results and anything left unverified. Distinguish CSS viewport tests from actual browser zoom. Review the final diff and run `git diff --check`.
+- Keep Playwright development-only. Use the project lockfile and managed Chromium. Keep regression tests under `tests/` and leave generated traces, screenshots and reports out of Git.
 - Ask before adding dependencies or external services, committing, pushing or deploying.
