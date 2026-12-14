@@ -1,5 +1,7 @@
 # Evergreen Landscaping
 
+[View the live GitHub Pages site](https://turnupocean.github.io/evergreen-landscaping/)
+
 A responsive portfolio demo for a fictional landscaping company in Kalamazoo, Michigan. All garden scenes are concepts. The site accepts no requests or bookings.
 
 ## Run locally
@@ -65,6 +67,11 @@ These are effective CSS viewport sizes. For example, 160px exercises narrow refl
 7. Check text contrast against each background (4.5:1 for normal text, 3:1 for large text). Check control indicators and keyboard outlines for at least 3:1 contrast with adjacent colors, especially Browse the services on dark green.
 8. Try the demo empty, then correct the fields using only the keyboard. Verify that error descriptions and the confirmation are announced with a screen reader. Check for clipped values at 200% zoom. With JavaScript disabled, verify the explanation and service link remain available.
 
-## Hosting
+## GitHub Pages deployment
 
-Serve `index.html`, `style.css` and the five images in `assets/` together from a static host over HTTPS. No deployment workflow is configured in this repository. After publishing, repeat the checks on the public URL.
+Verified on December 14, 2026. The public HTML, stylesheet and five WebP images matched commit `8bde2e3` byte for byte.
+
+1. Run `npm test` and `npm run test:headed`. Keep `index.html`, `style.css` and `assets/` together. Use relative paths such as `assets/garden.webp` so the site works under `/evergreen-landscaping/`.
+2. For [branch-based publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), check **Settings → Pages → Build and deployment**. Select **Deploy from a branch**, `main` and `/ (root)`, then save if needed. No application build or Node.js runtime is required.
+3. Push reviewed changes to the configured publishing branch when ready to publish. Check the Pages deployment in **Actions** and confirm HTTPS is enforced in **Settings → Pages**.
+4. Repeat the manual checks on the live URL. Verify that all five images load, the gallery wraps in both directions and Add to quote preserves earlier choices. Check the browser network panel for missing assets and confirm that simulating a quote sends no data. The automated suite opens the local file.
