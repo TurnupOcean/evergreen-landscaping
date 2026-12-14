@@ -17,4 +17,18 @@ const test = base.extend({
     },
 });
 
-module.exports = { test, expect };
+async function expectKeyboardFocus(control) {
+    await expect(control).toBeFocused();
+    await expect(control).toBeVisible();
+    // The element box alone excludes the keyboard outline.
+    await expect.poll(() => control.evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        const width = parseFloat(style.outlineWidth);
+        const clearance = Math.min(rect.top, rect.left, innerHeight - rect.bottom, innerWidth - rect.right);
+        return element.matches(':focus-visible') && width > 0 && style.outlineStyle !== 'none'
+            && clearance >= width + parseFloat(style.outlineOffset);
+    }), { message: 'Expected the entire keyboard outline inside the viewport' }).toBe(true);
+}
+
+module.exports = { test, expect, expectKeyboardFocus };

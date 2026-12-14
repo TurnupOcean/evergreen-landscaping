@@ -1,18 +1,4 @@
-const { test, expect } = require('./fixtures');
-
-async function expectKeyboardFocus(control) {
-    await expect(control).toBeFocused();
-    await expect(control).toBeVisible();
-    // The element box alone excludes the keyboard outline.
-    await expect.poll(() => control.evaluate(element => {
-        const rect = element.getBoundingClientRect();
-        const style = getComputedStyle(element);
-        const width = parseFloat(style.outlineWidth);
-        const clearance = Math.min(rect.top, rect.left, innerHeight - rect.bottom, innerWidth - rect.right);
-        return element.matches(':focus-visible') && width > 0 && style.outlineStyle !== 'none'
-            && clearance >= width + parseFloat(style.outlineOffset);
-    }), { message: 'Expected the entire keyboard outline inside the viewport' }).toBe(true);
-}
+const { test, expect, expectKeyboardFocus } = require('./fixtures');
 
 test('Skip to main content and reverse Tab', async ({ page }) => {
     await page.keyboard.press('Tab');
@@ -30,13 +16,13 @@ for (const reducedMotion of ['reduce', 'no-preference']) {
         test.use({ reducedMotion });
         for (const height of [160, 200, 320, 850]) {
             test(`Breakpoint focus at height ${height}`, async ({ page }) => {
-                const button = page.getByRole('button');
+                const button = page.locator('header').getByRole('button');
                 const links = page.getByRole('navigation').getByRole('link');
                 async function resize(width) {
                     await page.setViewportSize({ width, height });
                     await expect.poll(() => page.evaluate(() => [innerWidth, innerHeight])).toEqual([width, height]);
                     await expect(button).toBeVisible({ visible: width === 768 });
-                    await expect(page.locator('button')).toHaveAttribute('aria-expanded', 'false');
+                    await expect(page.locator('header button')).toHaveAttribute('aria-expanded', 'false');
                 }
 
                 await resize(768);

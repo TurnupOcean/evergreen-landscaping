@@ -1,12 +1,32 @@
 # Evergreen Landscaping
 
-A responsive portfolio demo for a fictional landscaping company in Kalamazoo, Michigan. The garden illustration uses CSS. The quote and service links lead to a demo contact section. The site accepts no requests or bookings.
+A responsive portfolio demo for a fictional landscaping company in Kalamazoo, Michigan. All garden scenes are concepts. The site accepts no requests or bookings.
 
 ## Run locally
 
-Open [index.html](index.html) in a browser with [style.css](style.css) in the same directory. Refresh after editing. No installation, build step or server is required.
+Open [index.html](index.html) in a browser. Keep [style.css](style.css) and the [assets](assets/) directory alongside it. No installation, build step or server is required.
 
-The HTML contains the page content and a small inline script for mobile navigation. The stylesheet controls layout, illustration, focus styles and reduced motion.
+The inline scripts handle navigation, the quote demo and the manual image gallery. With scripting disabled the first garden scene and navigation links remain available. No fonts or pictures are loaded from other websites.
+
+## Visual assets
+
+The five WebP files were generated for this fictional site on December 14, 2026 with OpenAI's built-in image generation tool and encoded locally. No reference photos or stock assets were used. These images do not depict actual customers, employees or completed work. The evergreen mark, location pin and arrow are original inline SVG drawings in `index.html`.
+
+| Asset | Generation brief |
+| --- | --- |
+| [garden.webp](assets/garden.webp) | Panoramic Michigan backyard in late summer, shaded oak canopy on the left, a curving lawn, limestone steps and a sunlit cedar home on the right. |
+| [lawn.webp](assets/lawn.webp) | Low view of a striped lawn edged with hydrangeas and yews in afternoon light. |
+| [design.webp](assets/design.webp) | A winding flagstone path between purple sage, grasses and boxwood. |
+| [cleanup.webp](assets/cleanup.webp) | A wooden-handled fan rake resting on copper and gold leaves in a fall garden. |
+| [planting.webp](assets/planting.webp) | Close view of gloved hands settling an ornamental grass into garden soil. |
+
+## Try the quote demo
+
+Follow Get a Free Quote or choose Add to quote under a service to preselect it. Adding another service keeps earlier choices. Choose one or more services, a property type, a project area in whole square feet (1–999999, no commas) and a preferred start. Use only the supplied fictional name and email, Alex Green and `alex@demo.test`. Never enter real contact information, including during testing.
+
+Choose **Simulate quote request**. Errors appear beside the affected controls and focus moves to the first invalid field. A valid example produces a local confirmation. Editing a field clears the confirmation.
+
+The controls have no HTML form owner or submission names. A regular button runs local checks. The page's Content Security Policy blocks form actions and script connections. The site does not send, store or log entries. Browsers and extensions can have their own autofill or history behavior. Without JavaScript the interactive demo stays hidden and a message links visitors back to the services.
 
 ## Automated browser checks
 
@@ -24,6 +44,7 @@ On Linux hosts missing browser libraries, use `npx playwright install --with-dep
 
 - Run the short-window cases with `npm test -- -g "height 160"` (both motion settings) or a file with `npm test -- tests/navigation.spec.js`.
 - Watch the tests with `npm run test:headed` or explore them with `npm run test:ui`. Use `npm test -- --debug -g "Layout at 320px"` to step through a test.
+- Run `npm test -- tests/quote.spec.js` for the quote flow, including keyboard use, error recovery, narrow layouts and the no-script fallback. These tests block and flag requests after page load and check for navigation and console output during interactions.
 - Inspect failed assertions and screenshots in `test-results/` before the next run. Open a saved trace with `npx playwright show-trace "path/to/trace.zip"` using the path printed by Playwright.
 
 Tests cover the nine widths below plus 160, 187, 260 and 261 CSS pixels, menu states, keyboard controls, both directions across 768px, fragment links, ARIA references, JavaScript-disabled navigation and browser errors. Breakpoint checks include the full keyboard outline after resizing at four heights with both motion preferences.
@@ -42,7 +63,8 @@ These are effective CSS viewport sizes. For example, 160px exercises narrow refl
 5. Disable JavaScript and reload. Check that all three navigation links are visible and reachable by keyboard and the menu button is hidden.
 6. Follow each internal link. Back to top should reveal the header. Enable reduced motion and check that scrolling is immediate. Check the browser console for errors.
 7. Check text contrast against each background (4.5:1 for normal text, 3:1 for large text). Check control indicators and keyboard outlines for at least 3:1 contrast with adjacent colors, especially Browse the services on dark green.
+8. Try the demo empty, then correct the fields using only the keyboard. Verify that error descriptions and the confirmation are announced with a screen reader. Check for clipped values at 200% zoom. With JavaScript disabled, verify the explanation and service link remain available.
 
 ## Hosting
 
-The two site files can be served together from a static host over HTTPS. No deployment workflow is configured in this repository. After publishing, repeat the checks on the public URL.
+Serve `index.html`, `style.css` and the five images in `assets/` together from a static host over HTTPS. No deployment workflow is configured in this repository. After publishing, repeat the checks on the public URL.

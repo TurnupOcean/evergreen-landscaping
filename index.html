@@ -1,74 +1,181 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <!-- Page information and responsive browser settings. -->
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore Evergreen Landscaping, a fictional landscaping company in Kalamazoo, Michigan. A web development demo featuring lawn care, landscape design, and seasonal cleanup.">
-    <title>Evergreen Landscaping | A little more outdoors</title>
+    <title>Evergreen Landscaping | Kalamazoo, Michigan</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
-    <!-- Mobile navigation uses a button; links remain available without JavaScript. -->
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="pine" viewBox="0 0 54 50">
+            <path fill="currentColor" d="M27 0 16 18l7-3-11 15 10-4L9 42l16-5v12h4V37l16 5-13-16 10 4-11-15 7 3Z"/>
+            <path fill="currentColor" d="M12 14 4 28l5-2L0 39l10-3v6l6-8-5 1 8-11ZM42 14l8 14-5-2 9 13-10-3v6l-6-8 5 1-8-11Z"/>
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+            <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+    </svg>
     <header class="site-header">
         <div class="container navigation">
-            <a class="brand" href="#home" aria-label="Evergreen Landscaping home"><span class="brand-mark" aria-hidden="true">↟</span><span>Evergreen<span class="brand-subtitle">LANDSCAPING</span></span></a>
+            <a class="brand" href="#home" aria-label="Evergreen Landscaping home">
+                <svg aria-hidden="true"><use href="#pine"/></svg>
+                <span>Evergreen<span class="brand-subtitle">Landscaping</span></span>
+            </a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation menu">
                 <span aria-hidden="true">☰</span>
             </button>
             <nav id="main-navigation" aria-label="Main navigation">
                 <a href="#services">Services</a>
                 <a href="#about">Our approach</a>
-                <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+                <a class="nav-contact" href="#contact">Let’s talk <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
             </nav>
         </div>
     </header>
 
     <main id="main">
-        <!-- Introduction and decorative landscape made entirely with CSS. -->
-        <section class="hero container" id="home" aria-labelledby="hero-title">
-            <div class="hero-copy">
-                <p class="eyebrow"><span aria-hidden="true">—</span> ROOTED IN KALAMAZOO, MICHIGAN</p>
-                <h1 id="hero-title">A little more green.<br>A lot more <em>possibility.</em></h1>
-                <p class="intro">Thoughtful landscapes. Beautiful everyday spaces. Bring a fresh perspective to the place you call home.</p>
-                <a class="button" href="#contact">Get a Free Quote <span aria-hidden="true">↗</span></a>
-                <p class="hero-note">A fictional local business. An outdoor-inspired vision.</p>
-            </div>
-            <div class="landscape" role="img" aria-label="Stylized illustration of a green garden with trees, rolling planting beds, and a curved path">
-                <div class="sun"></div><div class="distant-hill"></div>
-                <div class="tree tree-one"></div><div class="tree tree-two"></div><div class="tree tree-three"></div>
-                <div class="garden-bed"></div><div class="garden-path"></div><div class="foreground"></div>
-                <span class="illustration-label">ROOM TO GROW.</span>
-            </div>
-        </section>
-
-        <!-- Three services, each with its own descriptive heading. -->
-        <section class="services section-space" id="services" aria-labelledby="services-title">
-            <div class="container">
-                <div class="section-heading"><div><p class="eyebrow">WHAT WE DO</p><h2 id="services-title">Good things start<br>from the ground up.</h2></div><p>From a freshly cut lawn to a fresh start for your yard, explore a more considered approach to outdoor living.</p></div>
-                <div class="service-grid">
-                    <article class="service-card"><span class="service-number">01 /</span><span class="service-icon" aria-hidden="true">↟</span><h3>Lawn Maintenance</h3><p>A tidy lawn sets the tone. Regular mowing, edging, and thoughtful upkeep keep outdoor spaces looking their best.</p><a href="#contact">Explore lawn care <span aria-hidden="true">↗</span></a></article>
-                    <article class="service-card"><span class="service-number">02 /</span><span class="service-icon" aria-hidden="true">❋</span><h3>Landscape Design</h3><p>Make room for your ideas. Planting beds, inviting pathways, and balanced layouts bring a yard together.</p><a href="#contact">Imagine your landscape <span aria-hidden="true">↗</span></a></article>
-                    <article class="service-card"><span class="service-number">03 /</span><span class="service-icon" aria-hidden="true">≋</span><h3>Seasonal Cleanup</h3><p>A fresh beginning for every season. Leaf removal, bed cleanup, and seasonal tidying help your space feel ready.</p><a href="#contact">Plan a seasonal refresh <span aria-hidden="true">↗</span></a></article>
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <img class="hero-photo" src="assets/garden.webp" alt="Garden concept with a curved lawn, limestone steps and a sunlit terrace" fetchpriority="high">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <p class="eyebrow place">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/>
+                        </svg>
+                        Kalamazoo, Michigan
+                    </p>
+                    <h1 id="hero-title">Life is better<br><em>outdoors.</em></h1>
+                    <p class="intro">Landscape design, lawn care and seasonal&nbsp;cleanup for a yard you’ll love coming home to.</p>
+                    <div class="actions">
+                        <a class="button" href="#contact">Get a Free Quote <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+                        <a class="explore" href="#services">Explore services <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+                    </div>
+                </div>
+                <div class="gallery" role="group" aria-label="Concept images" hidden>
+                    <span class="counter" aria-hidden="true"><span class="current">01</span><span class="track"></span>04</span>
+                    <span class="gallery-description" aria-live="polite"></span>
+                    <button type="button" aria-label="Previous concept"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+                    <button type="button" aria-label="Next concept"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
                 </div>
             </div>
         </section>
 
-        <!-- About copy makes the fictional nature of the company explicit. -->
-        <section class="about container section-space" id="about" aria-labelledby="about-title">
-            <div class="about-heading"><p class="eyebrow">THE EVERGREEN APPROACH</p><h2 id="about-title">Your outdoors.<br>Thoughtfully imagined.</h2><p class="location">KALAMAZOO, MI <span aria-hidden="true">↗</span></p></div>
-            <div class="about-copy"><p class="intro">Evergreen Landscaping is a fictional company with a simple idea: outdoor spaces should feel as good as they look.</p><p>This learning project imagines professional landscaping services in Kalamazoo, Michigan, with lawn mowing, landscape design, and seasonal cleanup at its heart.</p><div class="approach-detail"><span aria-hidden="true">01</span><div><h3>Start with the space</h3><p>Consider how a yard is used, what grows there, and what could make it more inviting.</p></div></div><div class="approach-detail"><span aria-hidden="true">02</span><div><h3>Make every detail count</h3><p>Connect practical care with simple, intentional design that feels at home.</p></div></div></div>
+        <section class="container services section-space" id="services" aria-labelledby="services-title">
+            <p class="eyebrow">What we do</p>
+            <h2 id="services-title">Our services</h2>
+            <div class="service-grid">
+                <article class="service-card">
+                    <img src="assets/lawn.webp" alt="" loading="lazy">
+                    <h3>Lawn maintenance</h3>
+                    <p>Keep the grass at a comfortable height and the borders crisp with regular mowing, trimming and edging.</p>
+                    <a href="#contact" data-service="lawn"><span>Quote demo</span> <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+                </article>
+                <article class="service-card">
+                    <img src="assets/design.webp" alt="" loading="lazy">
+                    <h3>Landscape design</h3>
+                    <p>Turn an unused corner into a place to gather with a new planting plan, a garden path or a space to sit.</p>
+                    <a href="#contact" data-service="design"><span>Quote demo</span> <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+                </article>
+                <article class="service-card">
+                    <img src="assets/cleanup.webp" alt="" loading="lazy">
+                    <h3>Seasonal cleanup</h3>
+                    <p>Give new growth room in spring and put beds to rest in fall with leaf removal, cutbacks and a fresh edge.</p>
+                    <a href="#contact" data-service="cleanup"><span>Quote demo</span> <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+                </article>
+            </div>
         </section>
 
-        <!-- Demo contact destination; no form, contact details, or submission. -->
-        <section class="contact container" id="contact" aria-labelledby="contact-title">
-            <div><p class="eyebrow">LET’S GROW SOMETHING GOOD</p><h2 id="contact-title">Your next chapter<br>starts outside.</h2><p>Thinking about a greener lawn or a whole new landscape?<br>That’s where a conversation would begin.</p></div>
-            <div class="demo-note"><span class="demo-tag">DEMO CONTACT</span><h3>A place for future plans.</h3><p>Evergreen Landscaping is a fictional business created for a web development project. Quote requests and bookings are not available.</p><a href="#services">Browse the services <span aria-hidden="true">↑</span></a></div>
+        <section class="about section-space" id="about" aria-labelledby="about-title">
+            <div class="container approach">
+                <img src="assets/planting.webp" alt="A gardener settling an ornamental grass into the soil" loading="lazy">
+                <div>
+                    <p class="eyebrow">Our approach</p>
+                    <h2 id="about-title">A garden that fits <em>your life.</em></h2>
+                    <p>What would get you outside more often? A shady spot for coffee, a lawn for the kids or a front garden that needs less of your weekend?</p>
+                    <ol>
+                        <li><h3>Start with your space</h3>Look at where the light falls, how water moves and which parts of the yard you use most.</li>
+                        <li><h3>Choose what belongs</h3>Pair plants and materials with the site, your budget and the time you have for upkeep.</li>
+                        <li><h3>Plan for the seasons</h3>Set a rhythm for mowing, pruning and cleanup that works through a Michigan year.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- No native form owner or submit action, even if scripting fails. -->
+        <section class="contact section-space" id="contact" aria-labelledby="contact-title">
+            <div class="container contact-inner">
+                <div class="demo-note">
+                    <p class="eyebrow">QUOTE REQUEST · DEMO</p>
+                    <h2 id="contact-title">Tell us about <em>your yard.</em></h2>
+                    <p id="demo-info">Evergreen Landscaping is fictional. Use only the sample contact below. Nothing is sent or saved by this site. No quote or booking will be made.</p>
+                    <aside class="example" aria-label="Example project" hidden>
+                        <h3>Try this example</h3>
+                        <p>Alex has a 2,500 sq ft backyard and wants new garden beds next season. Try landscape design and seasonal cleanup.</p>
+                    </aside>
+                    <noscript><p>Enable JavaScript to try the demo. You can still explore all three services.</p></noscript>
+                    <a href="#services">Browse the services <span aria-hidden="true">↑</span></a>
+                </div>
+                <div class="quote" role="form" aria-labelledby="quote-title" aria-describedby="demo-info" hidden>
+                    <h3 id="quote-title">Plan a sample project</h3>
+                    <p>All fields are required. Use fictional information only.</p>
+                    <fieldset>
+                        <legend>Services · choose one or more</legend>
+                        <p id="service-error" class="error"></p>
+                        <label><input id="lawn" type="checkbox" aria-describedby="service-error"> Lawn maintenance</label>
+                        <label><input id="design" type="checkbox" aria-describedby="service-error"> Landscape design</label>
+                        <label><input id="cleanup" type="checkbox" aria-describedby="service-error"> Seasonal cleanup</label>
+                    </fieldset>
+                    <div class="pair">
+                        <div>
+                            <label for="property">Property type</label>
+                            <select id="property" required autocomplete="off" aria-describedby="property-error">
+                                <option value="">Choose</option>
+                                <option>House</option>
+                                <option>Townhouse</option>
+                                <option>Business</option>
+                            </select>
+                            <p id="property-error" class="error"></p>
+                        </div>
+                        <div>
+                            <label for="area">Project area (sq ft)</label>
+                            <input id="area" type="text" inputmode="numeric" required pattern="[1-9][0-9]{0,5}" placeholder="e.g. 2500" autocomplete="off" spellcheck="false" aria-describedby="area-error">
+                            <p id="area-error" class="error"></p>
+                        </div>
+                    </div>
+                    <label for="timing">Preferred start</label>
+                    <select id="timing" required autocomplete="off" aria-describedby="timing-error">
+                        <option value="">Choose</option>
+                        <option>This month</option>
+                        <option>Next month</option>
+                        <option>Next season</option>
+                        <option>Flexible</option>
+                    </select>
+                    <p id="timing-error" class="error"></p>
+                    <fieldset>
+                        <legend>Fictional contact</legend>
+                        <label for="customer">Name</label>
+                        <input id="customer" value="Alex Green" readonly autocomplete="off">
+                        <label for="sample-email">Email</label>
+                        <p id="email-help">Use only alex@demo.test</p>
+                        <input id="sample-email" type="email" value="alex@demo.test" required pattern="alex@demo\.test" autocomplete="off" spellcheck="false" aria-describedby="email-help email-error">
+                        <p id="email-error" class="error"></p>
+                    </fieldset>
+                    <button type="button">Simulate quote request</button>
+                    <p role="status" tabindex="-1"></p>
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer class="container site-footer"><a class="footer-brand" href="#home">Evergreen Landscaping</a><p>Fictional business · Kalamazoo, Michigan</p><a href="#top">Back to top ↑</a></footer>
+    <footer class="container site-footer">
+        <a class="footer-brand" href="#home"><svg aria-hidden="true"><use href="#pine"/></svg> Evergreen Landscaping</a>
+        <p>Fictional business · Kalamazoo, Michigan · AI-generated concept imagery</p>
+        <a href="#top">Back to top ↑</a>
+    </footer>
     <script>
         // Keep the mobile button's appearance and accessible state in sync.
         const navigation = document.querySelector('.navigation');
@@ -116,6 +223,76 @@
                 focused.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
             }
         });
+    </script>
+    <script>
+        const quote = document.querySelector('.quote');
+        const feedback = quote.querySelector('[role="status"]');
+        const checks = [
+            { selector: '[type="checkbox"]', error: 'service-error', message: 'Choose at least one service.' },
+            { selector: '#property', error: 'property-error', message: 'Choose a property type.' },
+            { selector: '#area', error: 'area-error', message: 'Enter a whole number from 1 to 999999 without commas.' },
+            { selector: '#timing', error: 'timing-error', message: 'Choose a preferred start.' },
+            { selector: '#sample-email', error: 'email-error', message: 'Use the fictional email alex@demo.test.' },
+        ];
+
+        function validate({ selector, error, message }) {
+            const fields = Array.from(quote.querySelectorAll(selector));
+            const valid = fields[0].type === 'checkbox'
+                ? fields.some(field => field.checked)
+                : fields[0].validity.valid;
+            document.getElementById(error).textContent = valid ? '' : message;
+            fields.forEach(field => field.setAttribute('aria-invalid', String(!valid)));
+            return valid;
+        }
+
+        quote.addEventListener('input', event => {
+            feedback.textContent = '';
+            if (event.target.getAttribute('aria-invalid') === 'true') {
+                validate(checks.find(check => event.target.matches(check.selector)));
+            }
+        });
+        quote.querySelector('button').addEventListener('click', () => {
+            const errors = checks.filter(check => !validate(check));
+            if (errors.length) {
+                feedback.textContent = 'Check the highlighted fields. Nothing was sent.';
+                quote.querySelector(errors[0].selector).focus();
+                return;
+            }
+            feedback.textContent = 'Demo complete. Your sample request passed validation. Nothing was sent or saved.';
+            feedback.focus();
+        });
+        // Keep previous selections when adding a service from its card.
+        document.querySelectorAll('[data-service]').forEach(link => {
+            const box = document.getElementById(link.dataset.service);
+            link.querySelector('span').textContent = 'Add to quote';
+            link.setAttribute('aria-label', 'Add to quote: ' + box.labels[0].textContent.trim());
+            link.addEventListener('click', () => {
+                if (!box.checked) box.click();
+            });
+        });
+        quote.hidden = false;
+        document.querySelector('.example').hidden = false;
+    </script>
+    <script>
+        // The first concept remains visible without JavaScript. No automatic rotation.
+        const photo = document.querySelector('.hero-photo');
+        const gallery = document.querySelector('.gallery');
+        const concepts = [
+            [photo.getAttribute('src'), photo.alt],
+            ['assets/lawn.webp', 'A striped lawn bordered by hydrangeas'],
+            ['assets/design.webp', 'Flagstones winding between purple flowers and grasses'],
+            ['assets/cleanup.webp', 'A rake among copper maple leaves'],
+        ];
+        let current = 0;
+        gallery.querySelectorAll('button').forEach((button, index) => {
+            button.addEventListener('click', () => {
+                current = (current + (index === 0 ? -1 : 1) + concepts.length) % concepts.length;
+                [photo.src, photo.alt] = concepts[current];
+                gallery.querySelector('.current').textContent = String(current + 1).padStart(2, '0');
+                gallery.querySelector('.gallery-description').textContent = `${current + 1} of ${concepts.length}. ${photo.alt}`;
+            });
+        });
+        gallery.hidden = false;
     </script>
 </body>
 </html>

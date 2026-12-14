@@ -2,9 +2,33 @@ const { test, expect } = require('./fixtures');
 
 test.use({ reducedMotion: 'reduce' });
 
+test('Concept gallery changes only on request and wraps in both directions', async ({ page }) => {
+    const gallery = page.getByRole('group', { name: 'Concept images' });
+    const image = page.locator('.hero-photo');
+    for (const [direction, file] of [['Previous', 'cleanup'], ['Next', 'garden'], ['Next', 'lawn'], ['Next', 'design']]) {
+        const button = gallery.getByRole('button', { name: direction + ' concept' });
+        await button.press('Enter');
+        await expect(button).toBeFocused();
+        await expect(image).toHaveAttribute('src', 'assets/' + file + '.webp');
+        await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+        await expect(gallery.locator('[aria-live]')).toContainText(await image.getAttribute('alt'));
+    }
+});
+
+test('Service links add the matching choices without clearing an earlier selection', async ({ page }) => {
+    const form = page.getByRole('form');
+    for (const service of ['Landscape design', 'Seasonal cleanup', 'Landscape design']) {
+        await page.getByRole('link', { name: 'Add to quote: ' + service }).press('Enter');
+        await expect(page).toHaveURL(/#contact$/);
+        await expect(form.getByLabel(service)).toBeChecked();
+    }
+    await expect(form.getByLabel('Seasonal cleanup')).toBeChecked();
+    await expect(form.getByLabel('Lawn maintenance')).not.toBeChecked();
+});
+
 test('Mobile keyboard controls and link activation', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 850 });
-    const button = page.getByRole('button');
+    const button = page.locator('header').getByRole('button');
     const nav = page.getByRole('navigation');
     async function checkMenu(open) {
         await expect(button).toHaveAttribute('aria-expanded', String(open));
@@ -60,7 +84,9 @@ test.describe('Without JavaScript', () => {
     for (const width of [320, 768, 769, 1280]) {
         test(`Keyboard navigation at ${width}px`, async ({ page }) => {
             await page.setViewportSize({ width, height: 850 });
-            await expect(page.locator('button')).toBeHidden();
+            await expect(page.locator('header button')).toBeHidden();
+            await expect(page.locator('.gallery')).toBeHidden();
+            await expect(page.getByRole('link', { name: 'Quote demo' })).toHaveCount(3);
             const links = page.getByRole('navigation').getByRole('link');
             await expect(links).toHaveCount(3);
             for (const link of await links.all()) {

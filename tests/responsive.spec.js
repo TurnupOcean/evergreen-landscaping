@@ -6,7 +6,7 @@ for (const width of [160, 187, 260, 261, 320, 375, 680, 681, 768, 769, 900, 901,
         await page.setViewportSize({ width, height: 850 });
         const mobile = width <= 768;
         const nav = page.getByRole('navigation');
-        const button = page.getByRole('button');
+        const button = page.locator('header').getByRole('button');
         await expect(nav).toBeVisible({ visible: !mobile });
         await expect(button).toBeVisible({ visible: mobile });
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
